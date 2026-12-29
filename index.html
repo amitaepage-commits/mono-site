@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mono launcher</title>
+<meta name="claude:search" content="Landing page for Mono, a minimalist Android launcher that cuts screen time. Almost empty black page with the logo, one headline, one phone screen and an email waitlist form. Small links to a privacy policy and an account deletion page. Similar to an app launch or coming-soon page.">
+<meta name="description" content="A minimalist Android launcher that makes your phone less addictive. Join the waitlist.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%23000'/%3E%3Cg transform='translate(-.2 -3.1) translate(54 54) scale(.9) translate(-54 -54)'%3E%3Cpath d='M34,75 V52 a10,10 0 0 1 20,0 V75 M54,52 a10,10 0 0 1 20,0 V60' fill='none' stroke='%23fff' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='74' cy='74.5' r='4.4' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m" viewBox="28 36 54 46"><path d="M34,75 V52 a10,10 0 0 1 20,0 V75 M54,52 a10,10 0 0 1 20,0 V60" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="74.5" r="4.4" fill="currentColor"/></symbol></svg>
+<main class="solo">
+  <div class="side">
+    <svg class="mark" aria-hidden="true"><use href="#m"/></svg>
+    <h1>get it together.</h1>
+    <p class="lead">A minimalist Android launcher that makes your phone less addictive.</p>
+    <form class="wait" id="join" novalidate>
+      <input id="email1" type="email" name="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required>
+      <button class="pill on" type="submit">Join waitlist</button>
+    </form>
+    <p class="note" id="note1" role="status"></p>
+  </div>
+  <figure class="one" aria-label="Mono home screen"><div class="phone"><div class="shot home">
+        <div class="clock">15:42</div>
+        <div class="today">1h 12m today</div>
+        <div class="date">Tue, Dec 29</div>
+        <div class="quote">The feed will still be here later</div>
+        <div class="apps"><div>Phone</div><div>Messages</div><div>Maps</div><div>Spotify</div></div>
+        <div class="hint">swipe up for all apps</div>
+      </div></div></figure>
+</main>
+<footer class="tiny">
+  <a href="privacy.html">privacy</a>
+  <a href="remove-account.html">delete account</a>
+  <a href="https://www.instagram.com/monolauncher/">instagram</a>
+  <a href="https://www.tiktok.com/@monolauncher">tiktok</a>
+  <a href="mailto:monolauncher@gmail.com">monolauncher@gmail.com</a>
+</footer>
+<script src="waitlist.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
