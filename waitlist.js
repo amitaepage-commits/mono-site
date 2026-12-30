@@ -1,7 +1,7 @@
 // Waitlist: saves the email in Firestore (project mono-e46cb), collection "waitlist",
 // through Firestore's REST API. One document per sign-up, random id.
 // Bot protection, three layers:
-//  1. App Check with reCAPTCHA v3 (invisible): when firebase-config.js is filled in, every
+//  1. App Check with Fraud Defense (reCAPTCHA Enterprise, invisible, score-based): when firebase-config.js is filled in, every
 //     request carries an App Check token. Firestore only refuses requests without one after
 //     "Enforce" is switched on in the Firebase console.
 //  2. Firestore rules (firestore.rules): valid email only, known fields, fresh timestamp,
@@ -27,7 +27,7 @@
       ]).then(([app, ac]) => {
         const fb = app.initializeApp({ apiKey: CFG.apiKey, appId: CFG.appId, projectId: PROJECT });
         appCheck = { ac, inst: ac.initializeAppCheck(fb, {
-          provider: new ac.ReCaptchaV3Provider(CFG.recaptchaSiteKey),
+          provider: new ac.ReCaptchaEnterpriseProvider(CFG.recaptchaSiteKey),
           isTokenAutoRefreshEnabled: true
         }) };
       }).catch(() => { appCheck = null; })
