@@ -1,4 +1,4 @@
-// Cookie consent + Google Tag Manager (GTM-NTK8FVRC), with Google Consent Mode v2.
+// Cookie consent + Google Tag Manager (GTM-PJBH8MV3), with Google Consent Mode v2.
 // Analytics and ad storage start denied. Accept switches them on; Decline keeps them off.
 // The choice is remembered in this browser (localStorage "mono_consent").
 (function () {
@@ -24,7 +24,7 @@
     w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
     j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-  })(window, document, 'script', 'dataLayer', 'GTM-NTK8FVRC');
+  })(window, document, 'script', 'dataLayer', 'GTM-PJBH8MV3');
 
   if (saved === 'granted' || saved === 'denied') return;
 
