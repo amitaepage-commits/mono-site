@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Mono grades work</title>
+<meta name="claude:search" content="Explainer page for Mono, a minimalist Android launcher: how its daily and weekly A+ to F screen time grade is worked out. Shows how app types are weighted and a table of grades from A+ to F against your daily goal. Black and white page.">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m" viewBox="28 36 54 46"><path d="M34,75 V52 a10,10 0 0 1 20,0 V75 M54,52 a10,10 0 0 1 20,0 V60" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="74.5" r="4.4" fill="currentColor"/></symbol></svg>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#m"/></svg>mono</a>
+  <a class="pill" href="index.html#join">Join waitlist</a>
+</div></header>
+
+<main class="doc">
+  <p class="cap">Grades</p>
+  <h1 style="margin-top:12px">How grades work</h1>
+  <p class="upd" style="font-size:17px;color:var(--gray);margin-top:16px">Mono grades every day and every week from A+ to F, by comparing your screen time with your daily goal. The goal is 3 hours unless you change it.</p>
+
+  <h2>Not every minute counts the same</h2>
+  <div class="weights" id="weights"></div>
+
+  <h2>Your grade</h2>
+  <p>Weighted time, as a share of your goal:</p>
+  <table class="gtab">
+    <tbody id="gtab"></tbody>
+  </table>
+
+  <h2>Example</h2>
+  <p>With a 3 hour goal: 1 hour on Instagram counts as 2 hours, 40 minutes in Chrome stays 40 minutes, and 1 hour in Maps counts as 6 minutes. That's 2 hours 46 minutes, or 92% of your goal: an <strong>A</strong>.</p>
+  <p class="draft">The weekly grade uses your average day so far this week.</p>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="index.html" style="font-size:18px"><svg aria-hidden="true" style="width:24px;height:21px"><use href="#m"/></svg>mono</a>
+  <nav><a href="grades.html">Grades</a><a href="privacy.html">Privacy</a><a href="remove-account.html">Delete account</a><a href="https://www.instagram.com/monolauncher/">Instagram</a><a href="https://www.tiktok.com/@monolauncher">TikTok</a><a href="mailto:monolauncher@gmail.com">monolauncher@gmail.com</a></nav>
+  <span class="dim">© 2026 Mono</span>
+</div></footer>
+
+<script>
+{
+  const WEIGHTS = [
+    { name: 'Social apps and games', note: 'Instagram, TikTok, YouTube, games', w: 2 },
+    { name: 'Regular apps', note: 'Browser, music, camera, shopping', w: 1 },
+    { name: 'Useful apps', note: 'School, work, maps, banking, messaging', w: 0.1 }
+  ];
+  const GRADES = [
+    ['A+', 'up to 80%'], ['A', '80 to 100%'], ['B+', '100 to 110%'], ['B', '110 to 120%'],
+    ['C+', '120 to 130%'], ['C', '130 to 140%'], ['D', '140 to 200%'], ['F', 'over 200%']
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('weights').innerHTML = WEIGHTS.map(x =>
+    `<div class="wrow"><div><b>${esc(x.name)}</b><span>${esc(x.note)}</span></div>
+     <div class="wbar"><i style="width:${(x.w / 2) * 100}%"></i></div><em>×${x.w}</em></div>`).join('');
+  document.getElementById('gtab').innerHTML = GRADES.map(([g, t]) =>
+    `<tr><td>${esc(g)}</td><td>${esc(t)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

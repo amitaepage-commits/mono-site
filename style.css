@@ -151,3 +151,24 @@ footer.tiny a:hover{color:#fff}
   .solo{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:40px;text-align:left}
   .one .phone{max-width:240px;margin:8px auto 0}
 }
+
+/* Grades page */
+.weights{margin-top:18px}
+.wrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.wrow b{display:block;font-weight:600;color:#fff}
+.wrow span{font-size:14px;color:var(--dim)}
+.wbar{height:6px;background:#141414;border-radius:3px}
+.wbar i{display:block;height:100%;background:#fff;border-radius:3px;min-width:4px}
+.wrow em{font-style:normal;font-weight:700;text-align:right}
+.scale{position:relative;display:flex;margin:26px 0 30px;height:44px;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.scale div{display:grid;place-items:center;border-right:1px solid var(--line)}
+.scale div:last-of-type{border-right:0}
+.scale b{font-size:13px}
+.scale div:nth-of-type(-n+2){background:#fff;color:#000}
+.scale .goal{position:absolute;top:-2px;bottom:-2px;border-left:2px dashed var(--gray);font-size:0}
+.gtab{width:100%;border-collapse:collapse;font-size:16px}
+.gtab th{text-align:left;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);padding:0 0 8px}
+.gtab td{padding:10px 0;border-top:1px solid var(--line);color:#cfcfcf}
+.gtab td:first-child{font-weight:700;color:#fff;width:80px}
+.draft{margin-top:50px;font-size:13px;color:var(--dim)}
+@media (max-width:600px){.wrow{grid-template-columns:minmax(0,1fr) 44px}.wbar{grid-column:1/-1;grid-row:2}}
