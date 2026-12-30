@@ -22,6 +22,7 @@
 
   <h2>Not every minute counts the same</h2>
   <div class="weights" id="weights"></div>
+  <p style="margin-top:16px">This only changes your grade. The screen time Mono shows you is always your real time.</p>
 
   <h2>Your grade</h2>
   <p>Weighted time, as a share of your goal:</p>
@@ -30,7 +31,7 @@
   </table>
 
   <h2>Example</h2>
-  <p>With a 3 hour goal: 1 hour on Instagram counts as 2 hours, 40 minutes in Chrome stays 40 minutes, and 1 hour in Maps counts as 6 minutes. That's 2 hours 46 minutes, or 92% of your goal: an <strong>A</strong>.</p>
+  <p>With a 3 hour goal: 45 minutes on Instagram counts as 1 hour 30 minutes, 40 minutes in Chrome stays 40 minutes, and 1 hour in Maps counts as 30 minutes. That's 2 hours 40 minutes, or 89% of your goal: an <strong>A</strong>. Mono still shows you 2 hours 25 minutes, the time you really spent.</p>
   <p class="draft">The weekly grade uses your average day so far this week.</p>
 </main>
 
@@ -45,11 +46,11 @@
   const WEIGHTS = [
     { name: 'Social apps and games', note: 'Instagram, TikTok, YouTube, games', w: 2 },
     { name: 'Regular apps', note: 'Browser, music, camera, shopping', w: 1 },
-    { name: 'Useful apps', note: 'School, work, maps, banking, messaging', w: 0.1 }
+    { name: 'Useful apps', note: 'School, work, maps, banking, messaging', w: 0.5 }
   ];
   const GRADES = [
-    ['A+', 'up to 80%'], ['A', '80 to 100%'], ['B+', '100 to 110%'], ['B', '110 to 120%'],
-    ['C+', '120 to 130%'], ['C', '130 to 140%'], ['D', '140 to 200%'], ['F', 'over 200%']
+    ['A+', 'up to 80%'], ['A', '80% to 100%'], ['B+', '100% to 110%'], ['B', '110% to 120%'],
+    ['C+', '120% to 130%'], ['C', '130% to 140%'], ['D', '140% to 200%'], ['F', 'over 200%']
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('weights').innerHTML = WEIGHTS.map(x =>
