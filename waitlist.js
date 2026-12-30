@@ -1,18 +1,50 @@
-// Waitlist: saves the email in Firestore (project mono-e46cb), collection "waitlist".
-// One document per sign-up with a random id (an email id would let anyone check who
-// signed up). Duplicates are possible and harmless. No API key: the Firestore rules in
-// firestore.rules let anyone create one entry, and nobody read, change or delete one
-// from the web. You read the list in the Firebase console > Firestore > waitlist.
+// Waitlist: saves the email in Firestore (project mono-e46cb), collection "waitlist",
+// through Firestore's REST API. One document per sign-up, random id.
+// Bot protection, three layers:
+//  1. App Check with reCAPTCHA v3 (invisible): when firebase-config.js is filled in, every
+//     request carries an App Check token. Firestore only refuses requests without one after
+//     "Enforce" is switched on in the Firebase console.
+//  2. Firestore rules (firestore.rules): valid email only, known fields, fresh timestamp,
+//     no throwaway email domains, nobody can read the list from outside.
+//  3. A hidden trap field: people never see it, bots fill it. Filled = nothing is sent.
 {
-  const PROJECT = 'mono-e46cb';
+  const CFG = window.MONO_FIREBASE || {};
+  const PROJECT = CFG.projectId || 'mono-e46cb';
+  const TEMP = ['10minutemail.com', '10minutemail.net', 'mailinator.com', 'guerrillamail.com',
+    'guerrillamail.net', 'sharklasers.com', 'yopmail.com', 'temp-mail.org', 'temp-mail.io',
+    'tempmail.com', 'tempmailo.com', 'trashmail.com', 'getnada.com', 'dispostable.com',
+    'maildrop.cc', 'throwawaymail.com', 'fakeinbox.com', 'mintemail.com', 'mohmal.com',
+    'emailondeck.com'];
   const ok = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && e.length < 200;
+  const temp = e => TEMP.includes(e.split('@')[1]);
+
+  // App Check: load only when the config is filled in.
+  let appCheck = null;
+  const ready = (CFG.apiKey && CFG.appId && CFG.recaptchaSiteKey)
+    ? Promise.all([
+        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js')
+      ]).then(([app, ac]) => {
+        const fb = app.initializeApp({ apiKey: CFG.apiKey, appId: CFG.appId, projectId: PROJECT });
+        appCheck = { ac, inst: ac.initializeAppCheck(fb, {
+          provider: new ac.ReCaptchaV3Provider(CFG.recaptchaSiteKey),
+          isTokenAutoRefreshEnabled: true
+        }) };
+      }).catch(() => { appCheck = null; })
+    : Promise.resolve();
 
   async function save(email) {
+    await ready;
+    const headers = { 'Content-Type': 'application/json' };
+    if (appCheck) {
+      try { headers['X-Firebase-AppCheck'] = (await appCheck.ac.getToken(appCheck.inst, false)).token; }
+      catch (e) { /* no token: Firestore decides once App Check is enforced */ }
+    }
     const url = 'https://firestore.googleapis.com/v1/projects/' + PROJECT +
-      '/databases/(default)/documents/waitlist';
+      '/databases/(default)/documents/waitlist' + (CFG.apiKey ? '?key=' + encodeURIComponent(CFG.apiKey) : '');
     const r = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({ fields: {
         email: { stringValue: email },
         at: { timestampValue: new Date().toISOString() },
@@ -28,18 +60,21 @@
     if (!f) return;
     const input = document.getElementById(inputId);
     const note = document.getElementById(noteId);
+    const trap = f.querySelector('.hp input');
     const say = (t, good) => { note.textContent = t; note.classList.toggle('ok', !!good); };
+    const done = () => { input.value = ''; say('You\u2019re on the list. We\u2019ll email you when Mono is out.', true); };
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const email = input.value.trim().toLowerCase();
+      if (trap && trap.value) return done();          // bot: pretend it worked, send nothing
       if (!ok(email)) return say('That email doesn\u2019t look right.');
+      if (temp(email)) return say('Please use your regular email, not a temporary one.');
       const btn = f.querySelector('button');
       btn.disabled = true;
       say('Saving\u2026');
       try {
         await save(email);
-        input.value = '';
-        say('You\u2019re on the list. We\u2019ll email you when Mono is out.', true);
+        done();
       } catch (err) {
         say('Something went wrong. Try again, or email monolauncher@gmail.com.');
       } finally {
@@ -49,5 +84,4 @@
   }
 
   wire('join', 'email1', 'note1');
-  wire('join2', 'email2', 'note2');
 }

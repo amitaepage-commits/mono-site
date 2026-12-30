@@ -172,3 +172,9 @@ footer.tiny a:hover{color:#fff}
 .gtab td:first-child{font-weight:700;color:#fff;width:80px}
 .draft{margin-top:50px;font-size:13px;color:var(--dim)}
 @media (max-width:600px){.wrow{grid-template-columns:minmax(0,1fr) 44px}.wbar{grid-column:1/-1;grid-row:2}}
+
+/* Waitlist bot protection */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.grecaptcha-badge{visibility:hidden}
+.rc{margin-top:10px;font-size:12px;color:var(--dark)}
+.rc a{color:var(--dim)}

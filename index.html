@@ -19,9 +19,11 @@
     <p class="lead">A minimalist Android launcher that makes your phone less addictive.</p>
     <form class="wait" id="join" novalidate>
       <input id="email1" type="email" name="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
       <button class="pill on" type="submit">Join waitlist</button>
     </form>
     <p class="note" id="note1" role="status"></p>
+    <p class="rc">Protected by reCAPTCHA. Google's <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms</a> apply.</p>
   </div>
   <figure class="one" aria-label="Mono home screen"><div class="phone"><div class="shot home">
         <div class="clock">15:42</div>
@@ -40,6 +42,7 @@
   <a href="https://www.tiktok.com/@monolauncher">tiktok</a>
   <a href="mailto:monolauncher@gmail.com">monolauncher@gmail.com</a>
 </footer>
+<script src="firebase-config.js"></script>
 <script src="waitlist.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
