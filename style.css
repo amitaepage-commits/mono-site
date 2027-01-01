@@ -188,3 +188,6 @@ footer.tiny a:hover{color:#fff}
 #cookies a{color:#fff}
 #cookies div{display:flex;gap:8px}
 #cookies .pill{min-height:40px;padding:0 18px}
+
+/* Typo suggestion in the waitlist note */
+.note .fix{background:none;border:0;padding:0;color:#fff;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}

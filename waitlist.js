@@ -18,6 +18,31 @@
   const ok = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && e.length < 200;
   const temp = e => TEMP.includes(e.split('@')[1]);
 
+  // Typo help: if the domain is one letter away from a big provider (gmial.com,
+  // hotmal.com, gmail.con...), suggest the fix once. Any other address goes through.
+  const BIG = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'icloud.com', 'live.com', 'walla.co.il', 'walla.com'];
+  const REAL = ['mail.com', 'email.com', 'ymail.com', 'gmx.com', 'me.com', 'mac.com', 'aol.com', 'msn.com', 'live.co.uk', 'yahoo.co.uk', 'hotmail.co.uk', 'hotmail.fr', 'outlook.fr'];
+  const TYPOS = { 'gmial.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmaill.com': 'gmail.com',
+    'gnail.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.om': 'gmail.com',
+    'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmil.com': 'hotmail.com',
+    'outlok.com': 'outlook.com', 'outloo.com': 'outlook.com', 'outllok.com': 'outlook.com',
+    'yahho.com': 'yahoo.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com',
+    'iclod.com': 'icloud.com', 'icoud.com': 'icloud.com', 'iclud.com': 'icloud.com', 'icloud.co': 'icloud.com' };
+  // Edit distance of at most one: one letter added, missing, changed, or two swapped.
+  const near = (a, b) => {
+    if (a === b || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1) ||
+      (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+    return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+  };
+  const suggest = e => {
+    const [name, dom] = e.split('@');
+    if (!dom || BIG.includes(dom) || REAL.includes(dom)) return null;
+    const fix = TYPOS[dom] || BIG.find(b => near(dom, b));
+    return fix ? name + '@' + fix : null;
+  };
+
   // App Check: load only when the config is filled in, and only once the visitor starts
   // using the form (focus or typing in the email field, or submit). Until then nothing from
   // Google reCAPTCHA loads, so no data goes to Google just for opening the page.
@@ -66,12 +91,24 @@
     for (const ev of ['focus', 'input']) input.addEventListener(ev, () => { ready(); }, { once: true });
     const say = (t, good, bad) => { note.textContent = t; note.classList.toggle('ok', !!good); input.setAttribute('aria-invalid', bad ? 'true' : 'false'); };
     const done = () => { input.value = ''; say('You\u2019re on the list. We\u2019ll email you when Mono is out.', true); };
+    let offered = null;
+    const offer = fix => {
+      note.textContent = 'Did you mean ';
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'fix'; b.textContent = fix;
+      b.addEventListener('click', () => { input.value = fix; offered = null; f.requestSubmit(); });
+      note.append(b, '?');
+      note.classList.remove('ok');
+      input.setAttribute('aria-invalid', 'false');
+    };
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const email = input.value.trim().toLowerCase();
       if (trap && trap.value) return done();          // bot: pretend it worked, send nothing
       if (!ok(email)) return say('That email doesn\u2019t look right.', false, true);
       if (temp(email)) return say('Please use your regular email, not a temporary one.', false, true);
+      const fix = suggest(email);
+      if (fix && offered !== email) { offered = email; return offer(fix); }   // ask once; a second tap sends it as typed
       const btn = f.querySelector('button');
       btn.disabled = true;
       say('Saving\u2026');
