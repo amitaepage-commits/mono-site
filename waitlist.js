@@ -18,9 +18,11 @@
   const ok = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && e.length < 200;
   const temp = e => TEMP.includes(e.split('@')[1]);
 
-  // App Check: load only when the config is filled in.
-  let appCheck = null;
-  const ready = (CFG.apiKey && CFG.appId && CFG.recaptchaSiteKey)
+  // App Check: load only when the config is filled in, and only once the visitor starts
+  // using the form (focus or typing in the email field, or submit). Until then nothing from
+  // Google reCAPTCHA loads, so no data goes to Google just for opening the page.
+  let appCheck = null, loading = null;
+  const ready = () => loading || (loading = (CFG.apiKey && CFG.appId && CFG.recaptchaSiteKey)
     ? Promise.all([
         import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
         import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js')
@@ -31,10 +33,10 @@
           isTokenAutoRefreshEnabled: true
         }) };
       }).catch(() => { appCheck = null; })
-    : Promise.resolve();
+    : Promise.resolve());
 
   async function save(email) {
-    await ready;
+    await ready();
     const headers = { 'Content-Type': 'application/json' };
     if (appCheck) {
       try { headers['X-Firebase-AppCheck'] = (await appCheck.ac.getToken(appCheck.inst, false)).token; }
@@ -61,14 +63,15 @@
     const input = document.getElementById(inputId);
     const note = document.getElementById(noteId);
     const trap = f.querySelector('.hp input');
-    const say = (t, good) => { note.textContent = t; note.classList.toggle('ok', !!good); };
+    for (const ev of ['focus', 'input']) input.addEventListener(ev, () => { ready(); }, { once: true });
+    const say = (t, good, bad) => { note.textContent = t; note.classList.toggle('ok', !!good); input.setAttribute('aria-invalid', bad ? 'true' : 'false'); };
     const done = () => { input.value = ''; say('You\u2019re on the list. We\u2019ll email you when Mono is out.', true); };
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const email = input.value.trim().toLowerCase();
       if (trap && trap.value) return done();          // bot: pretend it worked, send nothing
-      if (!ok(email)) return say('That email doesn\u2019t look right.');
-      if (temp(email)) return say('Please use your regular email, not a temporary one.');
+      if (!ok(email)) return say('That email doesn\u2019t look right.', false, true);
+      if (temp(email)) return say('Please use your regular email, not a temporary one.', false, true);
       const btn = f.querySelector('button');
       btn.disabled = true;
       say('Saving\u2026');

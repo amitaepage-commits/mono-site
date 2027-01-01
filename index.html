@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <script src="consent.js"></script>
@@ -12,22 +12,23 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PJBH8MV3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m" viewBox="28 36 54 46"><path d="M34,75 V52 a10,10 0 0 1 20,0 V75 M54,52 a10,10 0 0 1 20,0 V60" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="74.5" r="4.4" fill="currentColor"/></symbol></svg>
-<main class="solo">
+<main id="main" class="solo">
   <div class="side">
     <svg class="mark" aria-hidden="true"><use href="#m"/></svg>
     <h1>get it together.</h1>
     <p class="lead">A minimalist Android launcher that makes your phone less addictive.</p>
     <form class="wait" id="join" novalidate>
-      <input id="email1" type="email" name="email" autocomplete="email" placeholder="your@email.com" aria-label="Email address" required>
+      <label class="sr-only" for="email1">Email address</label>
+      <input id="email1" type="email" name="email" autocomplete="email" placeholder="your@email.com" aria-describedby="note1" required>
       <div class="hp" aria-hidden="true"><label>Leave this empty <input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
       <button class="pill on" type="submit">Join waitlist</button>
     </form>
     <p class="note" id="note1" role="status"></p>
     <p class="rc">Protected by reCAPTCHA. Google's <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms</a> apply.</p>
   </div>
-  <figure class="one" aria-label="Mono home screen"><div class="phone"><div class="shot home">
+  <figure class="one" role="img" aria-label="Mono home screen: the time, today's screen time, a short quote and four apps in large text."><div class="phone" aria-hidden="true"><div class="shot home">
         <div class="clock">15:42</div>
         <div class="today">1h 12m today</div>
         <div class="date">Tue, Dec 29</div>
@@ -39,6 +40,8 @@
 <footer class="tiny">
   <a href="grades.html">grades</a>
   <a href="privacy.html">privacy</a>
+  <a href="terms.html">terms</a>
+  <a href="accessibility.html">accessibility</a>
   <a href="remove-account.html">delete account</a>
   <a href="https://www.instagram.com/monolauncher/">instagram</a>
   <a href="https://www.tiktok.com/@monolauncher">tiktok</a>

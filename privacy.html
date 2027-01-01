@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <script src="consent.js"></script>
@@ -10,17 +10,17 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PJBH8MV3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m" viewBox="28 36 54 46"><path d="M34,75 V52 a10,10 0 0 1 20,0 V75 M54,52 a10,10 0 0 1 20,0 V60" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="74.5" r="4.4" fill="currentColor"/></symbol></svg>
 <header><div class="wrap">
-  <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#m"/></svg>mono</a>
+  <a class="brand" href="index.html" aria-label="Mono home"><svg aria-hidden="true"><use href="#m"/></svg>mono</a>
   <a class="pill" href="index.html#join">Join waitlist</a>
 </div></header>
 
-<main class="doc">
+<main id="main" class="doc">
   <p class="cap">Privacy</p>
   <h1 style="margin-top:12px">Privacy policy</h1>
-  <p class="upd">Last updated December 30, 2026</p>
+  <p class="upd">Last updated January 1, 2027</p>
 
   <div class="short">
     <p class="cap" style="margin-bottom:8px">The short version</p>
@@ -56,10 +56,19 @@
 
   <h2>The website and the waitlist</h2>
   <p>If you join the waitlist, we store your email address, the time you joined and your browser's language, in the same Firebase project. We use your email only to tell you when Mono is available. We don't share it or sell it.</p>
-  <p>To keep bots off the waitlist, the sign-up form uses Google reCAPTCHA and Firebase App Check. They check that a real browser is sending the form, may set cookies, and send Google technical data about your visit, such as your IP address and browser details, under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms</a>. This website also uses Google Tag Manager to measure visits, such as how many people come from TikTok or Instagram. Its analytics cookies are set only if you tap Accept on the cookie banner, and you can change your mind by clearing this site's data in your browser. Fonts load from the site's own server. It is hosted on GitHub Pages, and GitHub may log basic technical data such as IP addresses to run and protect the service.</p>
+  <p>To keep bots off the waitlist, the sign-up form uses Google reCAPTCHA and Firebase App Check. They load only when you start typing your email or send the form, not when you just open the page. They check that a real browser is sending the form, may set cookies, and send Google technical data about your visit, such as your IP address and browser details, under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms</a>. This website also uses Google Tag Manager and Google Analytics to measure visits, such as how many people come from TikTok or Instagram. They load only if you tap Accept on the cookie banner, and you can change your mind by clearing this site's data in your browser. Fonts load from the site's own server. It is hosted on GitHub Pages, and GitHub may log basic technical data such as IP addresses to run and protect the service.</p>
+
+  <h2>Cookies and storage on the website</h2>
+  <p>The website uses only these:</p>
+  <ul>
+    <li><strong>Your cookie choice:</strong> stored in your browser (local storage, <code>mono_consent</code>) so we don't ask again. Kept until you clear this site's data.</li>
+    <li><strong>Google Analytics</strong> (through Google Tag Manager): cookies named <code>_ga</code> and <code>_ga_</code> followed by an ID, to count visits. Only after you tap Accept. Kept up to 2 years.</li>
+    <li><strong>reCAPTCHA and Firebase App Check:</strong> load only when you start typing your email or send the form. Google may set a reCAPTCHA cookie, and Firebase keeps a short-lived security token in your browser's storage. They're needed to keep bots off the waitlist.</li>
+  </ul>
+  <p>The Mono app itself uses no cookies.</p>
 
   <h2>Who we share data with</h2>
-  <p>We don't sell your data and we don't show ads. The only companies that process data for us are Google (Firebase for accounts, settings and the waitlist, reCAPTCHA for bot protection, and Tag Manager for website visit statistics if you accept cookies) and GitHub (hosting this website). Each handles it under its own privacy terms.</p>
+  <p>We don't sell your data and we don't show ads. The only companies that process data for us are Google (Firebase for accounts, settings and the waitlist, reCAPTCHA for bot protection, and Tag Manager and Analytics for website visit statistics if you accept cookies) and GitHub (hosting this website). Each handles it under its own privacy terms.</p>
 
   <h2>How long we keep it</h2>
   <ul>
@@ -82,8 +91,8 @@
 </main>
 
 <footer><div class="wrap">
-  <a class="brand" href="index.html" style="font-size:18px"><svg aria-hidden="true" style="width:24px;height:21px"><use href="#m"/></svg>mono</a>
-  <nav><a href="grades.html">Grades</a><a href="privacy.html">Privacy</a><a href="remove-account.html">Delete account</a><a href="https://www.instagram.com/monolauncher/">Instagram</a><a href="https://www.tiktok.com/@monolauncher">TikTok</a><a href="mailto:monolauncher@gmail.com">monolauncher@gmail.com</a></nav>
+  <a class="brand" href="index.html" style="font-size:18px" aria-label="Mono home"><svg aria-hidden="true" style="width:24px;height:21px"><use href="#m"/></svg>mono</a>
+  <nav><a href="grades.html">Grades</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a><a href="remove-account.html">Delete account</a><a href="https://www.instagram.com/monolauncher/">Instagram</a><a href="https://www.tiktok.com/@monolauncher">TikTok</a><a href="mailto:monolauncher@gmail.com">monolauncher@gmail.com</a></nav>
   <span class="dim">© 2026 Mono</span>
 </div></footer>
 </body>
