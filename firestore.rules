@@ -7,13 +7,17 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
 
-    // Website waitlist: anyone can add one email. Nobody can read, change or delete
+    // Website waitlist: anyone can add an email once. Nobody can read, change or delete
     // from outside. You see the list in the Firebase console.
+    // One document per email: the id must be the SHA-256 of the email, so a second
+    // sign-up with the same email hits the same id and is refused (create only).
     match /waitlist/{id} {
       allow create: if request.resource.data.keys().hasOnly(['email', 'at', 'lang'])
         && request.resource.data.email is string
         && request.resource.data.email.size() < 200
-        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+[.][^@\\s]+$')
+        && request.resource.data.email == request.resource.data.email.lower()
+        && request.resource.data.email.matches('^[a-z0-9._%+-]{1,64}@[a-z0-9-]+([.][a-z0-9-]+)*[.][a-z]{2,}$')
+        && id == hashing.sha256(request.resource.data.email).toHexString().lower()
         && !(request.resource.data.email.lower().split('@')[1] in [
              '10minutemail.com', '10minutemail.net', 'mailinator.com', 'guerrillamail.com',
              'guerrillamail.net', 'sharklasers.com', 'yopmail.com', 'temp-mail.org', 'temp-mail.io',

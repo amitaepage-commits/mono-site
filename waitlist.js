@@ -15,7 +15,8 @@
     'tempmail.com', 'tempmailo.com', 'trashmail.com', 'getnada.com', 'dispostable.com',
     'maildrop.cc', 'throwawaymail.com', 'fakeinbox.com', 'mintemail.com', 'mohmal.com',
     'emailondeck.com'];
-  const ok = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && e.length < 200;
+  // Letters, digits and . _ % + - before the @; a real-looking domain after it. Same check as firestore.rules.
+  const ok = e => /^[a-z0-9._%+-]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(e) && e.length < 200;
   const temp = e => TEMP.includes(e.split('@')[1]);
 
   // Typo help: if the domain is one letter away from a big provider (gmial.com,
@@ -60,6 +61,14 @@
       }).catch(() => { appCheck = null; })
     : Promise.resolve());
 
+  // One document per email: its id is the SHA-256 of the email, so the same email can
+  // only be created once. Firestore refuses a second create (409), and the rules check
+  // that the id really is the email's hash.
+  async function idFor(email) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email));
+    return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+  }
+
   async function save(email) {
     await ready();
     const headers = { 'Content-Type': 'application/json' };
@@ -68,7 +77,8 @@
       catch (e) { /* no token: Firestore decides once App Check is enforced */ }
     }
     const url = 'https://firestore.googleapis.com/v1/projects/' + PROJECT +
-      '/databases/(default)/documents/waitlist' + (CFG.apiKey ? '?key=' + encodeURIComponent(CFG.apiKey) : '');
+      '/databases/(default)/documents/waitlist?documentId=' + (await idFor(email)) +
+      (CFG.apiKey ? '&key=' + encodeURIComponent(CFG.apiKey) : '');
     const r = await fetch(url, {
       method: 'POST',
       headers,
@@ -78,7 +88,7 @@
         lang: { stringValue: (navigator.language || '').slice(0, 12) }
       } })
     });
-    if (r.ok) return;
+    if (r.ok || r.status === 409) return;   // 409: already on the list, same message as a new sign-up
     throw new Error('status ' + r.status);
   }
 

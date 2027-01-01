@@ -191,3 +191,6 @@ footer.tiny a:hover{color:#fff}
 
 /* Typo suggestion in the waitlist note */
 .note .fix{background:none;border:0;padding:0;color:#fff;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+
+/* Launch month under the headline */
+.solo .when{margin-top:10px;font-size:clamp(22px,2.6vw,28px);font-weight:700;color:var(--gray);letter-spacing:-.01em}
